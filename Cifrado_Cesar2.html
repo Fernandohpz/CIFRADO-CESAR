@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Descifrado Cesar</title>
+</head>
+<body>
+    <script>
+        let abc = ["a","b","c","d","e","f","g","h","i","j","k","l","m",
+                   "n","o","p","q","r","s","t","u","v","w","x","y","z"];
+
+        let texto_encriptado = prompt("Ingresa el texto encriptado en minusculas");
+        let key = parseInt(prompt("Ingresa la llave (número)"));
+        let texto_desencriptado = [];
+
+        texto_encriptado = texto_encriptado.split("");
+
+        for(let element of texto_encriptado) {
+            let index = abc.indexOf(element);
+
+            if(element != " " && index != -1) {
+                texto_desencriptado.push(abc[(index - key + abc.length) % abc.length]);
+            } else {
+                texto_desencriptado.push(element);
+            }
+        }
+
+        console.log("Texto encriptado: " + texto_encriptado.join(""));
+        console.log("Texto desencriptado: " + texto_desencriptado.join(""));
+    </script>
+</body>
+</html>

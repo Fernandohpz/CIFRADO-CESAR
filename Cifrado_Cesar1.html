@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cifrado Cesar</title>
+</head>
+<body>
+    <script>
+        let abc = ["a","b","c","d","e","f","g","h","i","j","k","l","m",
+                   "n","o","p","q","r","s","t","u","v","w","x","y","z"];
+
+        let texto_original = prompt("Ingresa un texto en minusculas");
+        let key = parseInt(prompt("Ingresa la llave (número)"));
+        let texto_encriptado = [];
+
+        texto_original = texto_original.split("");
+
+        for(let element of texto_original) {
+            let index = abc.indexOf(element);
+
+            if(element != " " && index != -1) {
+                texto_encriptado.push(abc[(index + key) % abc.length]);
+            } else {
+                texto_encriptado.push(element);
+            }
+        }
+
+        console.log("Texto original: " + texto_original.join(""));
+        console.log("Texto encriptado: " + texto_encriptado.join(""));
+    </script>
+</body>
+</html>
